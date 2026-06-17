@@ -3,7 +3,7 @@
 voucher_core.py  --  Shared voucher-label logic.
 
 Holds the parameterized label configuration, ID-scheme helpers, QR rendering,
-and PDF generation used by both the CLI (bet_voucher.py) and the web app
+and PDF generation used by both the CLI (voucher.py) and the web app
 (app.py).  Geometry, ID scheme, and typography are all driven by a LabelConfig
 so the web UI can customize them without touching this module.
 """
