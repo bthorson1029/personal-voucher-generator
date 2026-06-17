@@ -39,14 +39,14 @@ The QR code on each label encodes the voucher ID.
 ## Command line
 
 ```sh
-python bet_voucher.py new                       # fill a sheet
-python bet_voucher.py new --count 5             # 5 vouchers
-python bet_voucher.py new --count 1 --inat URL  # single voucher with iNat URL
-python bet_voucher.py reprint BT-0138 BT-0139
-python bet_voucher.py reprint --range BT-0138 BT-0177
-python bet_voucher.py reprint --page 1
-python bet_voucher.py peek                      # next ID, no registration
-python bet_voucher.py list                      # all registered IDs
+python voucher.py new                       # fill a sheet
+python voucher.py new --count 5             # 5 vouchers
+python voucher.py new --count 1 --inat URL  # single voucher with iNat URL
+python voucher.py reprint BT-0138 BT-0139
+python voucher.py reprint --range BT-0138 BT-0177
+python voucher.py reprint --page 1
+python voucher.py peek                      # next ID, no registration
+python voucher.py list                      # all registered IDs
 ```
 
 ## Data storage
@@ -62,7 +62,7 @@ is preserved as columns.
 | File               | Purpose                                              |
 | ------------------ | ---------------------------------------------------- |
 | `app.py`           | Flask web server + JSON API                          |
-| `bet_voucher.py`   | Command-line interface                               |
+| `voucher.py`       | Command-line interface                               |
 | `voucher_core.py`  | Shared `LabelConfig`, QR + PDF rendering             |
 | `db.py`            | SQLite registry + legacy CSV migration               |
 | `templates/`       | Web UI HTML                                          |

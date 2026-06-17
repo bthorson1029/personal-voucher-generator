@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-bet_voucher.py  --  BT Voucher Label Generator (CLI)
+voucher.py  --  BT Voucher Label Generator (CLI)
 
 Generates a letter-sized PDF of voucher labels (one unique ID + QR per cell)
 and tracks every voucher in a local SQLite database (vouchers.db), shared with
@@ -17,14 +17,14 @@ Commands:
     list        List all registered voucher IDs
 
 Examples:
-    python bet_voucher.py new                       # fills a sheet
-    python bet_voucher.py new --count 5             # 5 vouchers
-    python bet_voucher.py new --count 1 --inat URL  # single voucher w/ iNat URL
-    python bet_voucher.py reprint BT-0138 BT-0139
-    python bet_voucher.py reprint --range BT-0138 BT-0177
-    python bet_voucher.py reprint --page 1
-    python bet_voucher.py peek
-    python bet_voucher.py list
+    python voucher.py new                       # fills a sheet
+    python voucher.py new --count 5             # 5 vouchers
+    python voucher.py new --count 1 --inat URL  # single voucher w/ iNat URL
+    python voucher.py reprint BT-0138 BT-0139
+    python voucher.py reprint --range BT-0138 BT-0177
+    python voucher.py reprint --page 1
+    python voucher.py peek
+    python voucher.py list
 
 For the web UI (live preview + parameter customization) run:  python app.py
 """
@@ -141,7 +141,7 @@ def cmd_list(_args):
 def main():
     db.init_db()
     p = argparse.ArgumentParser(
-        prog="bet_voucher.py",
+        prog="voucher.py",
         description="BT Voucher Label Generator",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
