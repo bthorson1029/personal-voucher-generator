@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voucher Label Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Voucher Label Generator</h1>
+    <p class="sub">Customize the sheet, watch the live preview, then export a print-ready PDF.</p>
+  </header>
+
+  <main>
+    <!-- ============ Controls ============ -->
+    <section id="controls">
+      <fieldset>
+        <legend>ID scheme</legend>
+        <div class="grid">
+          <label>Prefix
+            <input type="text" id="id_prefix" maxlength="12">
+          </label>
+          <label>Separator
+            <input type="text" id="separator" maxlength="3">
+          </label>
+          <label>Zero-pad
+            <input type="number" id="zero_pad" min="1" max="8" step="1">
+          </label>
+          <label>Start at #
+            <input type="number" id="start_at" min="0" step="1">
+          </label>
+        </div>
+        <p class="hint">Next ID: <strong id="next_id">—</strong></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Label geometry</legend>
+        <div class="grid">
+          <label>Width (in)
+            <input type="number" id="label_w_in" min="0.5" max="8.5" step="0.05">
+          </label>
+          <label>Height (in)
+            <input type="number" id="label_h_in" min="0.25" max="11" step="0.05">
+          </label>
+          <label>Columns
+            <input type="number" id="label_cols" min="1" max="12" step="1">
+          </label>
+          <label>Top/bottom margin (in)
+            <input type="number" id="top_margin_in" min="0" max="3" step="0.05">
+          </label>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="border"> Border</label>
+          <label class="check"><input type="checkbox" id="crop_marks"> Crop marks</label>
+        </div>
+        <p class="hint"><span id="layout_summary">—</span></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Typography &amp; style</legend>
+        <div class="grid">
+          <label>Font
+            <select id="font"></select>
+          </label>
+          <label>Font size (pt)
+            <input type="number" id="font_size" min="4" max="48" step="0.5">
+          </label>
+          <label>Text color
+            <input type="color" id="text_color">
+          </label>
+          <label>Border / rule color
+            <input type="color" id="border_color">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Generate</legend>
+        <label>How many?
+          <input type="number" id="count" min="1" step="1">
+        </label>
+        <div class="actions">
+          <button id="btn-generate" class="primary">Register &amp; download PDF</button>
+        </div>
+        <p class="hint" id="gen-status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reprint existing</legend>
+        <label>Voucher IDs (space or comma separated)
+          <input type="text" id="reprint_ids" placeholder="BT-0138 BT-0139">
+        </label>
+        <div class="actions">
+          <button id="btn-reprint">Download reprint PDF</button>
+          <button id="btn-show-registry" class="ghost">View registry</button>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- ============ Preview ============ -->
+    <section id="preview-pane">
+      <div class="preview-head">
+        <h2>Live preview</h2>
+        <span class="page-label">US Letter · 8.5 × 11 in</span>
+      </div>
+      <div id="sheet-wrap">
+        <canvas id="sheet"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registry modal -->
+  <div id="registry-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Voucher registry</h2>
+        <button id="btn-close-registry" class="ghost">Close</button>
+      </div>
+      <div id="registry-body"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

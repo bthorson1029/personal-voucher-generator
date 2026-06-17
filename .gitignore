@@ -1,0 +1,12 @@
+# Runtime database (generated on first run by db.py)
+vouchers.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Claude Code local config
+.claude/
